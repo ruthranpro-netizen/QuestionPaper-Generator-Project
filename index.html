@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Question Paper Generator</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">Q</span><div><strong>PaperCraft</strong><small>Question Paper Generator</small></div></div>
+    <button class="btn btn-light" id="resetBtn">Reset</button>
+  </header>
+
+  <main class="layout">
+    <section class="editor">
+      <div class="page-heading">
+        <p class="eyebrow">CREATE A QUESTION PAPER</p>
+        <h1>Build your question paper</h1>
+        <p class="muted">Enter exam details and add questions. Your paper preview updates automatically.</p>
+      </div>
+
+      <section class="panel">
+        <h2>Exam details</h2>
+        <div class="form-grid">
+          <label>Institution name<input id="institution" placeholder="e.g. ABC College of Engineering"></label>
+          <label>Department<input id="department" placeholder="e.g. Computer Science"></label>
+          <label>Subject name<input id="subject" placeholder="e.g. Database Management Systems"></label>
+          <label>Subject code<input id="subjectCode" placeholder="e.g. CS301"></label>
+          <label>Exam title<input id="examTitle" value="Internal Assessment Test"></label>
+          <label>Academic year<input id="academicYear" placeholder="e.g. 2026–2027"></label>
+          <label>Date<input id="examDate" type="date"></label>
+          <label>Duration<input id="duration" value="3 Hours"></label>
+          <label>Total marks<input id="totalMarks" type="number" min="1" value="100"></label>
+          <label>Instructions<textarea id="instructions" rows="2">Answer all questions. Write clearly and number your answers correctly.</textarea></label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-title"><div><h2>Questions</h2><p class="muted small">Add questions and assign marks.</p></div><button class="btn btn-primary" id="addQuestionBtn">＋ Add question</button></div>
+        <div id="questionList" class="question-list"></div>
+        <div class="empty-state" id="emptyState">No questions added yet. Click “Add question” to begin.</div>
+      </section>
+      <div class="editor-actions">
+        <button class="btn btn-primary" id="printBtn">Print / Save as PDF</button>
+        <button class="btn btn-light" id="sampleBtn">Load sample questions</button>
+      </div>
+    </section>
+
+    <aside class="preview-area">
+      <div class="preview-label"><span class="live-dot"></span> LIVE PREVIEW <span class="preview-hint">A4 document</span></div>
+      <article class="paper" id="paper">
+        <div class="paper-content" id="paperContent"></div>
+      </article>
+    </aside>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>
